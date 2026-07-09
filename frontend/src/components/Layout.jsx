@@ -1,5 +1,6 @@
 import React from "react";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
+
 
 const Layout = ({ children }) => {
   return (
@@ -27,6 +28,7 @@ const Layout = ({ children }) => {
           : "hover:bg-slate-800 text-slate-300"
       }`
     }
+    
   >
     🏠 Dashboard
   </NavLink>
@@ -82,8 +84,21 @@ const Layout = ({ children }) => {
   >
     📊 Analytics
   </NavLink>
+ <NavLink
+  to="/graph"
+  className={({ isActive }) =>
+    `block px-4 py-3 rounded-lg transition ${
+      isActive
+        ? "bg-blue-600 text-white"
+        : "hover:bg-slate-800 text-slate-300"
+    }`
+  }
+>
+  🕸️ AI Memory Graph
+</NavLink>
 
 </nav>
+
 <div className="mt-10 bg-slate-800 border border-slate-700 rounded-xl p-4">
 
   <h3 className="text-blue-400 font-bold mb-4">
@@ -133,6 +148,7 @@ const Layout = ({ children }) => {
   <p className="text-xs text-slate-400 mt-2">
     82% Knowledge Indexed
   </p>
+  
 
 </div>
       </aside>

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
+import jsPDF from "jspdf";
 
 export default function Chat() {
   const [question, setQuestion] = useState("");
@@ -7,15 +8,19 @@ export default function Chat() {
   const [loading, setLoading] = useState(false);
   const [decision, setDecision] = useState(null);
   const [step, setStep] = useState(0);
-  const suggestions = [
+  const [showReasoning, setShowReasoning] = useState(false);
+  const [routeInfo, setRouteInfo] = useState(null);
+ const suggestions = [
   "Why was RabbitMQ selected?",
   "Explain Incident #245",
-  "Why did we migrate to Kubernetes?",
-  "Explain Microservices migration"
+  "Why Kubernetes?",
+  "Microservices architecture",
+  "Deployment strategy",
+  "Architecture decisions"
 ];
 
   const askAI = async () => {
-    if (!question.trim()) return;
+   if (!question.trim()) return;
 
     setLoading(true);
     setStep(1);
@@ -48,6 +53,7 @@ setStep(0);
           q.includes("latency")
         ) {
           setDecision({
+            
             title: "RabbitMQ Migration",
             approved: "Backend Architecture Team",
             reason: "Reduced latency by 60% and improved scalability.",
@@ -58,7 +64,15 @@ setStep(0);
               "Reliable asynchronous communication",
               "Improved peak traffic handling",
             ],
+            
           });
+          setRouteInfo({
+  complexity: "Medium",
+  model: "Groq Llama 3",
+  reason: "Fast response for engineering queries",
+  latency: "0.7 sec",
+  cost: "$0.002"
+});
         } else if (
           q.includes("incident") ||
           q.includes("245") ||
@@ -76,10 +90,18 @@ setStep(0);
               "Improved reliability",
             ],
           });
+          setRouteInfo({
+  complexity: "Low",
+  model: "Groq Llama 3",
+  reason: "Historical incident retrieval",
+  latency: "0.5 sec",
+  cost: "$0.001"
+});
         } else if (
           q.includes("kubernetes") ||
           q.includes("k8s")
-        ) {
+        )
+         {
           setDecision({
             title: "Kubernetes Migration",
             approved: "Cloud Engineering Team",
@@ -92,6 +114,13 @@ setStep(0);
               "Simplified Deployment",
             ],
           });
+          setRouteInfo({
+  complexity: "High",
+  model: "OpenAI GPT-4",
+  reason: "Complex architecture reasoning",
+  latency: "1.4 sec",
+  cost: "$0.012"
+});
         } else if (
           q.includes("microservice") ||
           q.includes("microservices")
@@ -111,6 +140,7 @@ setStep(0);
         }
 
         setAnswer(res.data.answer);
+        setShowReasoning(true);
         setLoading(false);
       }, 1500);
     } catch (err) {
@@ -119,6 +149,24 @@ setStep(0);
       setLoading(false);
     }
   };
+  const exportPDF = () => {
+  const doc = new jsPDF();
+
+  doc.setFontSize(20);
+  doc.text("RecallAI Response", 20, 20);
+
+  doc.setFontSize(12);
+
+  doc.text("Question:", 20, 40);
+  doc.text(question || "-", 20, 50);
+
+  doc.text("Answer:", 20, 70);
+
+  const lines = doc.splitTextToSize(answer || "-", 170);
+  doc.text(lines, 20, 80);
+
+  doc.save("RecallAI_Response.pdf");
+};
 
   return (
     <div className="mt-10 max-w-4xl">
@@ -154,6 +202,7 @@ setStep(0);
         rows="4"
         className="w-full p-4 rounded-xl bg-slate-800 text-white border border-slate-700"
       />
+     
 
       <button
         onClick={askAI}
@@ -190,6 +239,7 @@ setStep(0);
 
       <div className={step>=5 ? "text-green-400" : "text-gray-500"}>
         {step>=5 ? "✅" : "⏳"} Generating AI Response
+        
       </div>
 
     </div>
@@ -205,10 +255,34 @@ setStep(0);
               🤖 AI Response
             </h3>
 
-            <p className="whitespace-pre-line text-slate-300">
-              {answer}
-            </p>
+          <p className="whitespace-pre-line text-slate-300">
+  {answer}
+</p>
+
+<div className="mt-6 flex gap-3">
+
+  <button
+    onClick={exportPDF}
+    className="bg-green-600 hover:bg-green-700 px-5 py-3 rounded-xl"
+  >
+    📥 Export PDF
+  </button>
+
+  <button
+    onClick={() => navigator.clipboard.writeText(answer)}
+    className="bg-blue-600 hover:bg-blue-700 px-5 py-3 rounded-xl"
+  >
+    📋 Copy
+  </button>
+
+</div>
+
+
+
+
+            
           </div>
+          
 
           <div className="grid md:grid-cols-3 gap-4">
 
@@ -262,6 +336,62 @@ setStep(0);
             <h3 className="text-xl font-bold mb-5">
               📚 Memory Sources
             </h3>
+            {showReasoning && (
+
+<div className="bg-slate-900 rounded-xl border border-purple-600 p-6 mt-6">
+
+<h3 className="text-2xl font-bold text-purple-400 mb-6">
+🧠 AI Reasoning Path
+</h3>
+
+<div className="space-y-5">
+
+<div className="flex items-center gap-4">
+<span className="text-2xl">📄</span>
+<p>Architecture Decision Document</p>
+</div>
+
+<div className="ml-4 text-slate-500">
+│
+</div>
+
+<div className="flex items-center gap-4">
+<span className="text-2xl">📅</span>
+<p>Sprint 18 Report</p>
+</div>
+
+<div className="ml-4 text-slate-500">
+│
+</div>
+
+<div className="flex items-center gap-4">
+<span className="text-2xl">🚨</span>
+<p>Incident #245</p>
+</div>
+
+<div className="ml-4 text-slate-500">
+│
+</div>
+
+<div className="flex items-center gap-4">
+<span className="text-2xl">📜</span>
+<p>Deployment Logs</p>
+</div>
+
+<div className="ml-4 text-slate-500">
+│
+</div>
+
+<div className="flex items-center gap-4">
+<span className="text-2xl">✅</span>
+<p>Generated Engineering Answer</p>
+</div>
+
+</div>
+
+</div>
+
+)}
 
             <ul className="space-y-3">
               <li>✅ Sprint 18 Report</li>
