@@ -72,6 +72,7 @@ export default function Panels() {
             <span className="text-blue-400">
               Groq
             </span>
+            
           </div>
 
         </div>

@@ -10,6 +10,8 @@ export default function Chat() {
   const [step, setStep] = useState(0);
   const [showReasoning, setShowReasoning] = useState(false);
   const [routeInfo, setRouteInfo] = useState(null);
+  const [listening, setListening] = useState(false);
+  const [selectedNode, setSelectedNode] = useState(null);
  const suggestions = [
   "Why was RabbitMQ selected?",
   "Explain Incident #245",
@@ -167,6 +169,45 @@ setStep(0);
 
   doc.save("RecallAI_Response.pdf");
 };
+const startVoiceSearch = () => {
+
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    alert("Speech Recognition is not supported in this browser.");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+
+  recognition.lang = "en-US";
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  setListening(true);
+
+  recognition.start();
+
+  recognition.onresult = (event) => {
+  const transcript = event.results[0][0].transcript;
+
+  setQuestion(transcript);
+  setListening(false);
+
+  setTimeout(() => {
+    askAI();
+  }, 300);
+};
+
+  recognition.onerror = () => {
+    setListening(false);
+  };
+
+  recognition.onend = () => {
+    setListening(false);
+  };
+};
 
   return (
     <div className="mt-10 max-w-4xl">
@@ -202,7 +243,20 @@ setStep(0);
         rows="4"
         className="w-full p-4 rounded-xl bg-slate-800 text-white border border-slate-700"
       />
-     
+     <div className="mt-3 flex gap-3">
+
+  <button
+    onClick={startVoiceSearch}
+    className={`px-5 py-3 rounded-xl transition ${
+      listening
+        ? "bg-red-600 animate-pulse"
+        : "bg-purple-600 hover:bg-purple-700"
+    }`}
+  >
+    {listening ? "🎙 Listening..." : "🎤 Voice Search"}
+  </button>
+
+</div>
 
       <button
         onClick={askAI}

@@ -22,7 +22,9 @@ const cards = [
 ];
 
 export default function DashboardCards() {
+ 
   return (
+    
     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mt-8">
       {cards.map((card) => (
         <div
