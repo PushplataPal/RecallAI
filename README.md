@@ -1,16 +1,75 @@
-# React + Vite
+# 🧠 RecallAI – Organizational Memory for Engineering Teams
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+RecallAI is an AI-powered organizational memory platform built to preserve engineering knowledge and help teams quickly retrieve historical technical decisions.
 
-Currently, two official plugins are available:
+Instead of searching through hundreds of documents, engineers can ask natural language questions and receive contextual answers backed by organizational memory.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Features
 
-## React Compiler
+* 🤖 AI Engineering Chat
+* 📚 Knowledge Base
+* 🧠 Decision Intelligence
+* 🕸️ Interactive AI Memory Graph
+* 📅 Memory Timeline
+* 📊 Analytics Dashboard
+* 📄 PDF Export
+* 🔍 Smart Document Search
+* 📈 Confidence Score
+* ⚡ Response Time Tracking
+* 🧩 AI Reasoning Path
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tech Stack
 
-## Expanding the ESLint configuration
+### Frontend
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+* React.js
+* Tailwind CSS
+* Recharts
+
+### Backend
+
+* Node.js
+* Express.js
+
+### Database
+
+* MongoDB
+
+### AI
+
+* Groq Llama 3 API
+
+### Libraries
+
+* Axios
+* jsPDF
+
+## 📌 Problem Statement
+
+Engineering knowledge is often scattered across sprint reports, meeting notes, architecture documents, incident reports, and deployment logs.
+
+When experienced engineers leave an organization, valuable knowledge is lost.
+
+RecallAI preserves this organizational memory and allows engineers to retrieve trusted historical knowledge using AI.
+
+## 🔄 Workflow
+
+1. User asks an engineering question.
+2. RecallAI searches organizational memory.
+3. Relevant documents are retrieved.
+4. AI analyzes historical decisions.
+5. Decision Intelligence is generated.
+6. Final answer is displayed with supporting sources.
+
+## 🎯 Future Scope
+
+* Slack Integration
+* Jira Integration
+* GitHub Integration
+* Confluence Integration
+* Vector Database (RAG)
+* Multi-LLM Routing
+* Role-Based Access Control
+* Real-time Knowledge Synchronization
+
+
